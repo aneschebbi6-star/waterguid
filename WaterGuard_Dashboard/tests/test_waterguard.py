@@ -52,7 +52,7 @@ class WaterGuardTest(unittest.TestCase):
                 assert_frame_equal(df[attendu.columns], attendu.reset_index(drop=True), check_dtype=False)
                 attendu = scenarios.loc[scenarios.methode.eq(nom)].set_index("scenario").drop(columns="methode")
                 assert_frame_equal(evaluation.scenarios.sort_index(), attendu.sort_index())
-                delais = (df.detection - df.debut) / pd.Timedelta(minutes=1)
+                delais = (df.detection - df.debut).dt.total_seconds().div(60)
                 np.testing.assert_allclose(df.delai_min, delais)
                 self.assertTrue(df.loc[df.detectee, "detection"].le(df.loc[df.detectee, "fin_exclusive"]).all())
 

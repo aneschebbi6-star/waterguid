@@ -59,7 +59,7 @@ def _definitions(bilan, total_fuites):
     st.markdown(f"""
 - **Fuites détectées (événements)** — Compter les fuites dont au moins une mesure est classée en alerte pendant l’événement. **{detectees} sur {total_fuites}** sont repérées.
 - **Fausses alertes (épisodes)** — Regrouper les mesures positives consécutives, puis compter les épisodes sans recouvrement avec une fuite simulée. **{fausses}** épisode(s) pourraient conduire à une vérification inutile.
-- **Délai moyen (min)** — Soustraire le début de la fuite de l’heure de disponibilité du premier relevé en alerte. Le relevé devient disponible cinq minutes après le début de son intervalle. La moyenne exclut les fuites manquées. {lecture_delai}
+- **Délai moyen (min)** — Soustraire le début de la fuite de l’heure de disponibilité du premier relevé en alerte. Le relevé devient disponible cinq minutes après le début de son intervalle. Si une alerte est déjà active, le premier relevé de la fuite confirme le recouvrement. La moyenne exclut les fuites manquées. {lecture_delai}
 - **Volume gaspillé estimé (L)** — Additionner le débit de fuite simulé multiplié par 5 min pour chaque intervalle, soit **{nombre(bilan['volume_total_l'], 1)} L** sur le test. Le volume avant détection atteint **{nombre(bilan['perte_avant_l'], 1)} L** et inclut le volume entier des fuites manquées. Les **{nombre(bilan['economie_potentielle_l'], 1)} L** restants seraient économisables seulement avec une intervention immédiate idéale. Les alertes du prototype ne ferment aucune vanne.
 """)
 

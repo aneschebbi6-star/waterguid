@@ -165,7 +165,7 @@ def generation(donnees):
     with fuite:
         graphique(courbe(echantillons[2], f"Situation anormale · {identifiant}",
                          fuites=[(evenement.debut, evenement.fin_exclusive)],
-                         plafond=plafond, domaine=domaine_fuite, compact=True),
+                         plafond=plafond, domaine=domaine_fuite, compact=True, annoter_fuite=True),
                   f"Début {heure(evenement.debut)}, fin {heure(evenement.fin_exclusive)}. "
                   f"La fuite ajoute {nombre(evenement.debit_fuite_l_min, 2)} L/min en continu aux usages légitimes.")
     st.caption("Les trois graphiques partagent la même échelle de débit. Le troisième cadre la fuite sélectionnée.")

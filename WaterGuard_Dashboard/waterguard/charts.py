@@ -30,7 +30,7 @@ def axes_base(largeur, hauteur):
 def courbe(
     mesures, titre, *, fuites=(), limites=(), alertes=(), suspects=(),
     seuil=None, moyenne=None, detection=None, debut_fuite=None,
-    plafond=None, domaine=None, compact=False,
+    plafond=None, domaine=None, compact=False, annoter_fuite=False,
 ):
     figure, axes = axes_base(5.0 if compact else 10.3, 3.05 if compact else 3.6)
     temps = mesures.timestamp
@@ -50,8 +50,18 @@ def courbe(
                 # La décision d'une mesure devient visible à la fin de l'intervalle.
                 debut, fin = debut + PAS, fin + PAS
                 axes.axvline(debut, color=ROUGE, linewidth=1, linestyle=":", alpha=.65)
-            axes.axvspan(debut, fin, color=couleur, alpha=alpha, lw=0,
+            axes.axvspan(debut, fin, facecolor=couleur, alpha=alpha, lw=0,
+                         edgecolor=couleur, hatch="///" if decaler else None,
                          label=libelle if i == 0 else None)
+    if annoter_fuite:
+        for debut, fin in fuites:
+            for instant, libelle, decalage, alignement in (
+                (debut, "Début", 4, "left"), (fin, "Fin", -4, "right"),
+            ):
+                axes.axvline(instant, color=ROUGE, linewidth=1, alpha=.7)
+                axes.annotate(libelle, (instant, .88), xycoords=("data", "axes fraction"),
+                              xytext=(decalage, 0), textcoords="offset points",
+                              ha=alignement, color=ROUGE, fontsize=8)
     if seuil is not None:
         if np.isscalar(seuil):
             axes.axhline(seuil, color=ATTENUE, linewidth=1.15, linestyle="--", label="Seuil")

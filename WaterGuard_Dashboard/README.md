@@ -26,7 +26,7 @@ Ouvrir `http://localhost:8501`. Sous macOS ou Linux, utiliser `.venv/bin/python`
 
 ## Données et reproductibilité
 
-Exécuter dans Jupyter avec le dépôt disponible localement, dans l’ordre **02 Simulation → 03 Détection classique → 04 Machine Learning → 05 Comparaison → 06 Intégration**. Dans Colab, rendre le dossier complet accessible et se placer dans `WaterGuard_Dashboard` avant d’exécuter les notebooks. Le notebook `data-vis.ipynb` audite à part le fichier d’origine préparé. Son unité n’est pas confirmée. Le projet principal entraîne et teste les détecteurs sur les simulations, avec des séries indépendantes.
+Exécuter dans Jupyter avec le dépôt disponible localement, dans l’ordre **02 Simulation → 03 Détection classique → 04 Machine Learning → 05 Comparaison → 06 Intégration**. Dans Colab, rendre le dossier complet accessible et se placer dans `WaterGuard_Dashboard` avant d’exécuter les notebooks. Redémarrer Streamlit après avoir régénéré les CSV pour actualiser le cache. Le notebook `data-vis.ipynb` audite à part le fichier d’origine préparé. Son unité n’est pas confirmée. Le projet principal entraîne et teste les détecteurs sur les simulations, avec des séries indépendantes.
 
 Le tableau de bord lit `data/simulation/`, `results/classical/classical_predictions.csv` et les prédictions et scores de validation de `results/ml/`. Il reconstruit les KPI à partir des prédictions alignées sur les mesures. Les copies historiques à la racine de `data/` restent archivées. La copie historique `data/comparison_kpi.csv` indique 25 fausses alertes pour la forêt aléatoire. Le calcul reproductible du notebook 05 et du dashboard en compte **24**. La démonstration lit exclusivement le modèle local livré dans `models/`. Si la version de scikit-learn diffère, utiliser la version de l’environnement de vérification ou régénérer le modèle avec le notebook 04 dans l’environnement utilisé pour Streamlit.
 
@@ -62,3 +62,6 @@ Les tests recoupent les prédictions classiques, les KPI, les événements et le
 | §17 · Exécution dans Colab ou Jupyter, dépendances, résultats issus du code, absence de matériel et d’abonnement | Notebooks, `requirements.txt`, résultats reproductibles, prototype local | Exécution locale vérifiée. Colab à vérifier si retenu pour la remise |
 | §17 · Compréhension et vérification du code par le groupe | Pseudocode, paramètres, interprétations et tests | À démontrer en soutenance |
 
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m streamlit run app.py
