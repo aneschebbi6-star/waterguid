@@ -1,0 +1,16 @@
+methode,scenario,mesures,taux_alerte
+alerte_A,anormal,252,0.8690476190476191
+alerte_A,limite,54,0.4074074074074074
+alerte_A,normal,8334,0.00011999040076793856
+alerte_B,anormal,252,0.8690476190476191
+alerte_B,limite,54,0.4074074074074074
+alerte_B,normal,8334,0.00011999040076793856
+LogisticRegression,anormal,252,0.9682539682539683
+LogisticRegression,limite,54,0.6851851851851852
+LogisticRegression,normal,8334,0.0010799136069114472
+RandomForest,anormal,252,0.9920634920634921
+RandomForest,limite,54,0.7037037037037037
+RandomForest,normal,8334,0.0031197504199664025
+GradientBoosting,anormal,252,0.9801587301587301
+GradientBoosting,limite,54,0.6851851851851852
+GradientBoosting,normal,8334,0.00047996160307175426

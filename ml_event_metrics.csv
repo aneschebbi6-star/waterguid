@@ -1,0 +1,10 @@
+modele,event_id,detectee,delai_min,volume_avant_detection_l
+LogisticRegression,F01,True,15.0,2.25
+LogisticRegression,F02,True,15.0,9.0
+LogisticRegression,F03,True,25.0,50.0
+RandomForest,F01,True,5.0,0.75
+RandomForest,F02,True,15.0,9.0
+RandomForest,F03,True,5.0,10.0
+GradientBoosting,F01,True,5.0,0.75
+GradientBoosting,F02,True,15.0,9.0
+GradientBoosting,F03,True,20.0,40.0

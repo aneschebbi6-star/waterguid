@@ -1,0 +1,7 @@
+methode,event_id,detectee,delai_min,volume_avant_alerte_l
+A,F01,True,55.0,8.25
+A,F02,True,55.0,33.0
+A,F03,True,55.0,110.0
+B,F01,True,55.0,8.25
+B,F02,True,55.0,33.0
+B,F03,True,55.0,110.0
