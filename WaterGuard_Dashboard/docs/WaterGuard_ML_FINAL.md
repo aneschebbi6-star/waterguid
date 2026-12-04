@@ -122,29 +122,39 @@ Priorité au notebook fonctionnel. Si le temps le permet, créer `app.py` avec S
 
 ## 6. Structure cible
 ```text
-WaterGuard_ML/
+WaterGuard_Dashboard/
+  app.py
   README.md
-  PROGRESS.md
   requirements.txt
-  notebooks/WaterGuard_ML.ipynb
-  data/raw/                 # fichier fourni, référencé ou copié sans modification
-  data/simulated/
-  src/simulator.py
-  src/preprocessing.py
-  src/rule_based.py
-  src/machine_learning.py
-  src/evaluation.py
-  tests/
-  models/waterguard_model.joblib
-  results/figures/
-  results/alerts.csv
-  results/results.csv
-  results/robustness.csv
-  dashboard/app.py          # facultatif
-  docs/Rapport_WaterGuard_ML.pdf
-  docs/WaterGuard_ML.pptx
+  data/
+    integrated_stream.csv
+    integrated_notifications.csv
+    comparison_kpi.csv
+    leak_events.csv
+    simulated_data.csv
+    raw/
+    simulation/
+    processed/
+  notebooks/
+    02_Simulation_IoT.ipynb
+    03_Detection_Classique.ipynb
+    04_Machine_Learning.ipynb
+    05_Comparaison_KPI.ipynb
+    06_Integration_Systeme.ipynb
+    data-vis.ipynb
+  models/
+  results/
+    classical/
+    ml/
+    comparison/
+    integration/
+    figures/
+  docs/
 ```
-Le notebook doit rester autonome ou expliquer clairement comment accéder aux modules locaux dans Colab. Éviter les chemins absolus propres à une machine. Ne pas dupliquer inutilement le CSV volumineux.
+Les cinq CSV directement consommés par le dashboard restent à la racine de
+`data/`. Les notebooks et rapports sont conservés dans leurs sous-dossiers ;
+les exports produits par les notebooks ne remplacent pas automatiquement les
+copies de données utilisées par l’application.
 
 ## 7. Barème officiel et contrôle final
 | Critère | Points | Phases |
