@@ -4,7 +4,7 @@
 
 Le fichier `data_cum.csv` contient 40 428 lignes et 288 colonnes, sans ligne d’en-tête. Les 287 premières colonnes sont numériques (`float64`). La dernière est entière et porte les classes 0, 1, 2 et 3. La documentation du dépôt source donne les mêmes effectifs par classe que ceux calculés localement ; la séparation mesures / label est donc retenue.
 
-La préparation n’a supprimé ni modifié aucune valeur. `data_cum_cleaned.csv` ne fait qu’ajouter des noms de colonnes explicites. Le CSV original n’a pas été modifié.
+La préparation n’a supprimé ni modifié aucune valeur. `data_cum_cleaned.csv` ne fait qu’ajouter des noms de colonnes explicites. Lors de la préparation, le CSV original n’a pas été modifié ; il est toutefois absent du dossier à présent. Le notebook a été configuré, avec accord de l’utilisateur, pour lire le fichier préparé existant.
 
 ## Contrôles effectués
 
@@ -45,9 +45,9 @@ Ces nombres concordent exactement avec les effectifs du [README du dataset sourc
 3. Attribution de noms génériques `mesure_001` à `mesure_287` ; aucun horodatage ni unité n’est supposé.
 4. Création de `data_cum_cleaned.csv` avec les mêmes lignes et valeurs que l’original, plus un en-tête.
 5. Aucune imputation, normalisation, suppression de valeur extrême ou suppression de doublon.
-6. Mise à jour du notebook pour que les statistiques et courbes de consommation utilisent seulement `X`, et pour afficher séparément la distribution de `y`.
+6. Mise à jour du notebook pour lire le fichier préparé, utiliser seulement `X` pour les statistiques et courbes de consommation, et afficher séparément la distribution de `y`.
 
-La comparaison numérique après relecture de `data_cum_cleaned.csv` a réussi. Le SHA-256 de `data_cum.csv` avant et après préparation est resté identique : `68888038c2f940a6eac07283d95845d917d61ca809dbc65ce9c936ea35ed46ca`.
+La comparaison numérique après relecture de `data_cum_cleaned.csv` a réussi. Lors de la préparation, le SHA-256 de `data_cum.csv` avant et après cette opération était identique : `68888038c2f940a6eac07283d95845d917d61ca809dbc65ce9c936ea35ed46ca`. Le fichier source étant maintenant absent, ce hash est une trace de l’audit et non une vérification d’un fichier actuellement présent.
 
 ## Compatibilité avec les objectifs IoT
 

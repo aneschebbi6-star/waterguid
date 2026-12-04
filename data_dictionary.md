@@ -2,7 +2,7 @@
 
 ## Provenance
 
-Le fichier fourni `data_cum.csv` est attribué au dépôt [Intra-Domestic Water Leaks Dataset](https://github.com/rzese/Intra-Domestic-Water-Leaks-Dataset). Son README décrit des profils résidentiels journaliers, anonymisés, avec un pas annoncé de cinq minutes. Le dépôt indique la licence CC BY-SA 4.0.
+Le jeu de données est attribué au dépôt [Intra-Domestic Water Leaks Dataset](https://github.com/rzese/Intra-Domestic-Water-Leaks-Dataset). Son README décrit des profils résidentiels journaliers, anonymisés, avec un pas annoncé de cinq minutes. Le dépôt indique la licence CC BY-SA 4.0. Le fichier source `data_cum.csv` n’est actuellement pas présent dans le dossier ; le notebook utilise la copie préparée `data_cum_cleaned.csv`.
 
 La documentation appelle les données à la fois des « volumes cumulés » et des « débits ». Elle ne confirme pas l’unité des valeurs de chaque colonne du CSV. Le nombre de mesures observé (287) diffère aussi des 288 mesures attendues pour 24 heures à cinq minutes. Aucune correspondance à des heures précises n’est donc attribuée aux colonnes.
 
@@ -39,5 +39,5 @@ Les limites de 1 et 10 L/h se chevauchent dans les formulations du README. La r�
 
 ## Fichier préparé
 
-`data_cum_cleaned.csv` est une copie de travail avec un en-tête explicite. Les 40 428 lignes et toutes les valeurs numériques ont été conservées. Seuls les noms des colonnes ont été ajoutés ; le fichier original `data_cum.csv` reste inchangé.
+`data_cum_cleaned.csv` est une copie de travail avec un en-tête explicite. Les 40 428 lignes et toutes les valeurs numériques ont été conservées. Seuls les noms des colonnes ont été ajoutés. Le notebook lit ce fichier et ne le réécrit pas.
 

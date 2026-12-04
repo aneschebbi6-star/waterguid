@@ -10,7 +10,7 @@
 
 ## Livrables de cette étape
 
-- `data_cum.csv` : conservé intact.
+- `data_cum.csv` : absent du dossier actuellement ; il n’a pas été modifié durant la préparation initiale.
 - `data_cum_cleaned.csv` : copie avec `mesure_001` à `mesure_287` et `label`.
 - `WaterGuard_ML.ipynb` : audit, séparation `X` / `y`, statistiques de mesures, distribution des classes et graphiques sans label comme mesure.
 - `data_dictionary.md` : variables, classes et limites de sémantique.
@@ -24,6 +24,7 @@
 - Doublons complets : 2 820 ; groupes de profils répétés avec labels différents : 43.
 - Relecture de `data_cum_cleaned.csv` : valeurs et lignes identiques à la source.
 - SHA-256 de `data_cum.csv` inchangé après la préparation.
+- Après accord, le notebook lit maintenant `data_cum_cleaned.csv` directement et ne tente pas de recréer le fichier source absent.
 - Vérification graphique : comparaison testée avec cinq profils, deux profils et un DataFrame vide.
 
 ## Points à clarifier
