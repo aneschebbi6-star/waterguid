@@ -1,0 +1,12 @@
+{
+  "name": "waterguard-ml",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "deploy": "wrangler deploy",
+    "check:cloudflare": "wrangler deploy --dry-run --containers-rollout=none"
+  },
+  "devDependencies": {
+    "wrangler": "4.171.0"
+  }
+}

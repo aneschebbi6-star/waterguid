@@ -99,7 +99,7 @@ def _evenements(donnees, evaluation, methode):
         "delai_min": decimal_fr("Délai (min)"), "volume_perdu_l": decimal_fr("Volume total (L)", 2),
         "perte_avant_l": decimal_fr("Avant détection (L)", 2),
     })
-    telecharger(table, "Télécharger le bilan des fuites", "bilan_fuites.csv")
+    telecharger("Télécharger le bilan des fuites", "bilan", methode=methode)
 
 
 def _comparaison(analyses):

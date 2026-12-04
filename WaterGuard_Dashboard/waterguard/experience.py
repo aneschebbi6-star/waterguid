@@ -119,7 +119,8 @@ def traitement(donnees, analyses):
             format_func=lambda nom: "Règle et réglages interactifs" if nom == "experience" else METHODES[nom],
         )
         evaluation = experience if choix == "experience" else analyses[choix]
-        journal(evaluation, CLASSIQUES[methode] if choix == "experience" else METHODES[choix])
+        parametres = {"seuil": seuil, "minutes": minutes} if choix == "experience" else {}
+        journal(evaluation, methode if choix == "experience" else choix, parametres)
 
 
 def _apprentissage(donnees, analyses):
@@ -156,10 +157,10 @@ def _apprentissage(donnees, analyses):
     )
 
 
-def journal(evaluation, nom):
+def journal(evaluation, methode, parametres):
     st.subheader("Épisodes d’alerte")
     filtre = st.radio("Afficher", ["Tous", "Recouvre une fuite", "Fausse alerte"], horizontal=True)
-    table = evaluation.alertes.assign(methode=nom)
+    table = evaluation.alertes.assign(methode=METHODES[methode])
     if filtre != "Tous":
         table = table.loc[table.statut.eq(filtre)]
     st.dataframe(table, hide_index=True, width="stretch", column_order=[
@@ -172,7 +173,7 @@ def journal(evaluation, nom):
         "L’alerte débute lorsque le relevé déclencheur est disponible et se termine lorsque le premier "
         "relevé hors alerte est disponible. Un épisode sans recouvrement avec une fuite est une fausse alerte."
     )
-    telecharger(table, "Télécharger le journal", "journal_alertes.csv")
+    telecharger("Télécharger le journal", "journal", methode=methode, filtre=filtre, **parametres)
     manquees = evaluation.evenements.loc[~evaluation.evenements.detectee]
     if manquees.empty:
         st.success("Toutes les fuites simulées ont été détectées avec cette stratégie.")

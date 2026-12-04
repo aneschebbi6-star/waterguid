@@ -1,0 +1,31 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "waterguard-ml",
+  "main": "cloudflare/worker.js",
+  "compatibility_date": "2026-12-04",
+  "containers": [
+    {
+      "class_name": "WaterGuardContainer",
+      "scheduling_policy": "durable_object",
+      "images": {
+        "waterguard": {
+          "dockerfile": "./Dockerfile"
+        }
+      }
+    }
+  ],
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "WATERGUARD",
+        "class_name": "WaterGuardContainer"
+      }
+    ]
+  },
+  "exports": {
+    "WaterGuardContainer": {
+      "type": "durable-object",
+      "storage": "sqlite"
+    }
+  }
+}

@@ -1,3 +1,7 @@
+# Vercel installe les dependances dans un dossier fournisseur.
+[global]
+developmentMode = false
+
 [theme]
 base = "light"
 primaryColor = "#0284C7"

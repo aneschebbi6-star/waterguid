@@ -1,0 +1,15 @@
+.venv/
+.vercel/
+__pycache__/
+*.pyc
+.env*
+.streamlit/secrets.toml
+notebooks/
+docs/
+tests/
+data/raw/
+data/processed/
+data/*.csv
+results/comparison/
+results/integration/
+results/figures/

@@ -180,11 +180,12 @@ def generation(donnees):
         st.dataframe(vue.head(20), hide_index=True, width="stretch")
         gauche, milieu, droite = st.columns(3)
         with gauche:
-            telecharger(vue, "Télécharger la sélection", "mesures_selection.csv")
+            telecharger("Télécharger la sélection", "mesures", debut=vue.timestamp.iloc[0].isoformat(),
+                         fin=(vue.timestamp.iloc[-1] + PAS).isoformat())
         with milieu:
-            telecharger(mesures, "Télécharger toutes les mesures", "simulated_data.csv")
+            telecharger("Télécharger toutes les mesures", "mesures")
         with droite:
-            telecharger(donnees.fuites, "Télécharger les fuites", "leak_events.csv")
+            telecharger("Télécharger les fuites", "fuites")
     with st.expander("Jeu d’origine exploré dans data-vis.ipynb"):
         st.write(
             "Le fichier préparé data_cum_cleaned.csv contient des profils d’origine en colonnes, "

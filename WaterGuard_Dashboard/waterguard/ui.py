@@ -1,6 +1,9 @@
 """Composants communs de lecture du dashboard."""
 
+from base64 import b64encode
 from html import escape
+from io import BytesIO
+from urllib.parse import urlencode
 
 import pandas as pd
 import streamlit as st
@@ -49,12 +52,19 @@ def schema(etapes, legende):
 
 
 def graphique(figure, interpretation):
-    st.pyplot(figure, width="stretch", alt=interpretation)
+    # Une URL en mémoire du serveur peut atteindre une autre instance Vercel.
+    image = BytesIO()
+    figure.savefig(image, format="png", dpi=150, bbox_inches="tight")
+    source = b64encode(image.getvalue()).decode("ascii")
+    st.html(f'<img style="display:block;width:100%;height:auto" '
+            f'src="data:image/png;base64,{source}" alt="{escape(interpretation)}">')
     st.caption(interpretation)
 
 
-def telecharger(table, libelle, fichier):
-    st.download_button(libelle, table.to_csv(index=False).encode("utf-8-sig"), fichier, "text/csv")
+def telecharger(libelle, export, **parametres):
+    requete = "?" + urlencode(parametres) if parametres else ""
+    url = f"/exports/{export}.csv{requete}"
+    st.html(f'<a class="wg-export" href="{escape(url)}" download>{escape(libelle)}</a>')
 
 
 def troncon(mesures, debut, fin):

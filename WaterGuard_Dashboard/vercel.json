@@ -1,0 +1,11 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "python",
+  "fluid": true,
+  "functions": {
+    "app.py": {
+      "maxDuration": 300,
+      "excludeFiles": "{.venv/**,notebooks/**,docs/**,tests/**,data/raw/**,data/processed/**,data/*.csv,results/comparison/**,results/integration/**,results/figures/**}"
+    }
+  }
+}
